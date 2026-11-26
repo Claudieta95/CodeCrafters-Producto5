@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 
 public class MenuPrincipalGUI extends BorderPane {
 
-    private final Controlador controlador = new Controlador();    
+    private final Controlador controlador = new Controlador();
 
     public MenuPrincipalGUI() {
 
@@ -120,7 +120,7 @@ public class MenuPrincipalGUI extends BorderPane {
 
     // Creación de las tarjetas de acceso a las secciones.
     private VBox crearTarjeta(String titulo, String descripcion,
-                              Runnable accion) {
+            Runnable accion) {
 
         Label nombre = new Label(titulo);
         nombre.getStyleClass().add("titulo-tarjeta");
@@ -157,36 +157,12 @@ public class MenuPrincipalGUI extends BorderPane {
     // Acceso a la pantalla de habitaciones.
     private void mostrarHabitaciones() {
 
-        mostrarSeccion("Gestión de habitaciones",
-                "Consulta y filtrado de habitaciones.");
+        setCenter(new HabitacionGUI(controlador));
     }
 
     // Acceso a la pantalla de reservas.
     private void mostrarReservas() {
 
-        mostrarSeccion("Gestión de reservas",
-                "Creación, consulta y cancelación de reservas.");
-    }
-
-    // Estructura provisional de las secciones.
-    private void mostrarSeccion(String nombre, String detalle) {
-
-        Label titulo = new Label(nombre);
-        titulo.getStyleClass().add("titulo-pagina");
-
-        Label descripcion = new Label(detalle);
-        descripcion.getStyleClass().add("descripcion-pagina");
-
-        Button volver = new Button("Volver al inicio");
-        volver.getStyleClass().add("boton-secundario");
-        volver.setOnAction(evento -> mostrarInicio());
-
-        VBox contenido = new VBox(
-                20, titulo, descripcion, volver);
-
-        contenido.setPadding(new Insets(35));
-        contenido.getStyleClass().add("contenido-principal");
-
-        setCenter(contenido);
+        setCenter(new ReservaGUI(controlador));
     }
 }

@@ -1,5 +1,6 @@
 package codecrafters.vista;
 
+import codecrafters.config.JPAUtil;
 import codecrafters.vista.gui.MenuPrincipalGUI;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -26,6 +27,12 @@ public class MainApp extends Application {
         stage.setMinWidth(900);
         stage.setMinHeight(600);
         stage.show();
+    }
+
+    // Cierra los recursos de persistencia al finalizar JavaFX.
+    @Override
+    public void stop() {
+        JPAUtil.cerrar();
     }
 
     public static void main(String[] args) {
