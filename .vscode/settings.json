@@ -3,7 +3,8 @@
         "src",
         "test"
     ],
-    "java.project.outputPath": "bin",
+    "css.lint.vendorPrefix": "ignore",
+    "java.project.outputPath": "bin", 
     "java.project.referencedLibraries": [
         "lib/**/*.jar"
     ],
